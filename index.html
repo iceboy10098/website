@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TaxEvasionClub.GL</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #050509;
+      color: #f5f5f5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header / hero */
+    header {
+      padding: 60px 20px 40px;
+      text-align: center;
+      background: radial-gradient(circle at top, #1a2a6c 0, #050509 55%);
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 5vw, 3.4rem);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #f5f5f5;
+      margin-bottom: 10px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.9s ease-out forwards;
+    }
+
+    .hero-title span.gl {
+      color: #4f7bff;
+    }
+
+    .hero-subtitle {
+      font-size: 0.95rem;
+      color: #a7b3ff;
+      max-width: 420px;
+      margin: 0 auto;
+      opacity: 0;
+      animation: fadeIn 1.1s ease-out forwards;
+      animation-delay: 0.3s;
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Main content */
+    main {
+      flex: 1;
+      padding: 40px 20px 60px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #6f7cff;
+      margin-bottom: 18px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+    }
+
+    .product-card {
+      background: linear-gradient(145deg, #0b0c12, #050509);
+      border-radius: 14px;
+      padding: 18px 18px 20px;
+      border: 1px solid rgba(79, 123, 255, 0.25);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .product-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at top left, rgba(79, 123, 255, 0.18), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
+      border-color: rgba(111, 124, 255, 0.7);
+    }
+
+    .product-card:hover::before {
+      opacity: 1;
+    }
+
+    .product-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #8f9bff;
+      margin-bottom: 10px;
+    }
+
+    .product-title {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: #f5f5ff;
+    }
+
+    .product-desc {
+      font-size: 0.85rem;
+      color: #b4b9d9;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .product-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: #9aa3ff;
+    }
+
+    .product-price {
+      font-weight: 600;
+      color: #f5f5ff;
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(111, 124, 255, 0.6);
+      background: rgba(10, 13, 30, 0.9);
+    }
+
+    /* Footer */
+    footer {
+      padding: 18px 18px 40px;
+      background: #030308;
+      border-top: 1px solid rgba(40, 45, 90, 0.9);
+      color: #7f86b5;
+      font-size: 0.78rem;
+      position: relative;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-main-text {
+      text-transform: lowercase;
+      color: #9aa3ff;
+    }
+
+    .footer-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-meta span {
+      opacity: 0.8;
+    }
+
+    /* Admin icon & panel */
+    .admin-trigger {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(111, 124, 255, 0.7);
+      background: radial-gradient(circle at top, #1a2a6c, #050509);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      z-index: 20;
+    }
+
+    .admin-trigger:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.95);
+      border-color: rgba(148, 163, 255, 0.95);
+    }
+
+    .admin-trigger span {
+      font-size: 0.9rem;
+      color: #f5f5ff;
+    }
+
+    .admin-panel-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 30;
+    }
+
+    .admin-panel {
+      width: 320px;
+      max-width: 90%;
+      background: #050509;
+      border-radius: 16px;
+      border: 1px solid rgba(111, 124, 255, 0.7);
+      padding: 20px 18px 18px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.95);
+    }
+
+    .admin-panel-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #9aa3ff;
+      margin-bottom: 10px;
+    }
+
+    .admin-panel-sub {
+      font-size: 0.8rem;
+      color: #b4b9d9;
+      margin-bottom: 16px;
+    }
+
+    .admin-panel label {
+      font-size: 0.78rem;
+      color: #9aa3ff;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .admin-panel input[type="password"] {
+      width: 100%;
+      padding: 8px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(79, 123, 255, 0.7);
+      background: #050509;
+      color: #f5f5ff;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .admin-panel input[type="password"]:focus {
+      border-color: rgba(148, 163, 255, 0.95);
+      box-shadow: 0 0 0 1px rgba(148, 163, 255, 0.4);
+    }
+
+    .admin-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      font-size: 0.78rem;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      background: transparent;
+      color: #f5f5ff;
+    }
+
+    .btn-secondary {
+      border-color: rgba(90, 96, 140, 0.9);
+      color: #a0a6d0;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4f7bff, #6f7cff);
+      border-color: rgba(111, 124, 255, 0.95);
+      box-shadow: 0 10px 30px rgba(79, 123, 255, 0.5);
+    }
+
+    .admin-message {
+      font-size: 0.78rem;
+      margin-top: 8px;
+      min-height: 16px;
+      color: #ff6b81;
+    }
+
+    .admin-message.success {
+      color: #4ade80;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding-top: 40px;
+      }
+      .hero-title {
+        letter-spacing: 0.08em;
+      }
+      .footer-meta {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="hero-title">
+      Welcome to TaxEvasionClub.<span class="gl">GL</span>
+    </h1>
+    <p class="hero-subtitle">
+      A quiet corner of the internet for exclusive drops, private access, and members‑only experiments.
+    </p>
+  </header>
+
+  <main>
+    <h2 class="section-title">Current drops</h2>
+
+    <section class="products-grid">
+      <!-- PRODUCT 1 -->
+      <article class="product-card">
+        <div class="product-tag">Drop #01</div>
+        <h3 class="product-title">Founders Access Pass</h3>
+        <p class="product-desc">
+          Early‑era membership with priority on every future release. Limited quantity, non‑transferable, and tracked off‑chain.
+        </p>
+        <div class="product-meta">
+          <span class="product-price">$120</span>
+          <span class="pill">Limited • 1st wave</span>
+        </div>
+      </article>
+
+      <!-- PRODUCT 2 -->
+      <article class="product-card">
+        <div class="product-tag">Drop #02</div>
+        <h3 class="product-title">Black Ledger Hoodie</h3>
+        <p class="product-desc">
+          Heavyweight black hoodie with subtle royal detailing. No loud logos, just quiet recognition for those who know.
+        </p>
+        <div class="product-meta">
+          <span class="product-price">$85</span>
+          <span class="pill">Pre‑order</span>
+        </div>
+      </article>
+
+      <!-- PRODUCT 3 -->
+      <article class="product-card">
+        <div class="product-tag">Drop #03</div>
+        <h3 class="product-title">GL Archive File</h3>
+        <p class="product-desc">
+          Curated digital pack with concepts, mockups, and unreleased visuals from the early TaxEvasionClub.GL experiments.
+        </p>
+        <div class="product-meta">
+          <span class="product-price">$48</span>
+          <span class="pill">Digital</span>
+        </div>
+      </article>
+
+      <!-- PRODUCT 4 (duplicate & edit as needed) -->
+      <article class="product-card">
+        <div class="product-tag">Drop #04</div>
+        <h3 class="product-title">Royal Signal Cap</h3>
+        <p class="product-desc">
+          Low‑profile cap with a minimal mark in royal blue. Built for staying off‑radar but on‑code.
+        </p>
+        <div class="product-meta">
+          <span class="product-price">$42</span>
+          <span class="pill">In stock</span>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-main-text">
+        tax evasion club account
+      </div>
+      <div class="footer-meta">
+        <span>© <span id="year"></span> TaxEvasionClub.GL — all activity is fictional.</span>
+        <span>black &amp; royal only.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Admin icon (bottom-right) -->
+  <div class="admin-trigger" id="adminTrigger" title="Admin">
+    <span>⚙</span>
+  </div>
+
+  <!-- Admin panel -->
+  <div class="admin-panel-backdrop" id="adminBackdrop">
+    <div class="admin-panel">
+      <div class="admin-panel-title">Admin access</div>
+      <div class="admin-panel-sub">
+        Enter the passphrase to unlock the hidden controls.
+      </div>
+      <label for="adminPassword">Password</label>
+      <input type="password" id="adminPassword" autocomplete="off" />
+      <div class="admin-actions">
+        <button class="btn btn-secondary" id="adminCancel">Cancel</button>
+        <button class="btn btn-primary" id="adminSubmit">Unlock</button>
+      </div>
+      <div class="admin-message" id="adminMessage"></div>
+    </div>
+  </div>
+
+  <script>
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Admin logic
+    const adminTrigger = document.getElementById("adminTrigger");
+    const adminBackdrop = document.getElementById("adminBackdrop");
+    const adminCancel = document.getElementById("adminCancel");
+    const adminSubmit = document.getElementById("adminSubmit");
+    const adminPasswordInput = document.getElementById("adminPassword");
+    const adminMessage = document.getElementById("adminMessage");
+
+    // Only this first password works – change it to whatever you want
+    const MASTER_PASSWORD = "firstpassonly"; // <-- set your real password here
+
+    function openAdminPanel() {
+      adminBackdrop.style.display = "flex";
+      adminPasswordInput.value = "";
+      adminMessage.textContent = "";
+      adminMessage.classList.remove("success");
+      setTimeout(() => adminPasswordInput.focus(), 50);
+    }
+
+    function closeAdminPanel() {
+      adminBackdrop.style.display = "none";
+    }
+
+    function handleAdminSubmit() {
+      const entered = adminPasswordInput.value.trim();
+      if (!entered) {
+        adminMessage.textContent = "Enter the password.";
+        adminMessage.classList.remove("success");
+        return;
+      }
+
+      if (entered === MASTER_PASSWORD) {
+        adminMessage.textContent = "Access granted. (Hook your real controls in here.)";
+        adminMessage.classList.add("success");
+        // This is where you’d show hidden admin controls if you add them later.
+      } else {
+        adminMessage.textContent = "Incorrect password.";
+        adminMessage.classList.remove("success");
+      }
+    }
+
+    adminTrigger.addEventListener("click", openAdminPanel);
+    adminCancel.addEventListener("click", closeAdminPanel);
+    adminBackdrop.addEventListener("click", (e) => {
+      if (e.target === adminBackdrop) closeAdminPanel();
+    });
+    adminSubmit.addEventListener("click", handleAdminSubmit);
+    adminPasswordInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") handleAdminSubmit();
+      if (e.key === "Escape") closeAdminPanel();
+    });
+  </script>
+</body>
+</html>
